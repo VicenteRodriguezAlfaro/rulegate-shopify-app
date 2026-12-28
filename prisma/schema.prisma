@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Shop {
+  id                  String   @id @default(cuid())
+  shopDomain          String   @unique
+  accessToken         String   @default("")
+  plan                String   @default("free") // free | starter | pro | plus
+  billingSubscription String?
+  validationId        String?  // Shopify GID of the active cart validation function
+  blockOnFailure      Boolean  @default(false)
+  installedAt         DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  rules               Rule[]
+}
+
+model Rule {
+  id          String   @id @default(cuid())
+  shopDomain  String
+  shop        Shop     @relation(fields: [shopDomain], references: [shopDomain], onDelete: Cascade)
+  name        String
+  type        String   // PO_BOX | GEO_RESTRICTION | SUBTOTAL_LIMIT | QUANTITY_LIMIT | CASE_PACK
+  enabled     Boolean  @default(true)
+  priority    Int      @default(10)
+  configJson  String   // JSON serialized RuleConfig
+  errorMsg    String
+  target      String   @default("cart") // cart | $.cart.deliveryGroups[0].deliveryAddress.address1
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([shopDomain, enabled])
+}

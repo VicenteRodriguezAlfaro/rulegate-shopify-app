@@ -1,0 +1,34 @@
+# RuleGate — Shopify App Configuration
+# Replace client_id and application_url after running `shopify app config link`
+
+client_id = "REPLACE_WITH_SHOPIFY_PARTNER_CLIENT_ID"
+name = "RuleGate — Checkout Rules"
+handle = "rulegate-checkout-rules"
+application_url = "https://app.rulegate.io"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = ""
+
+[access_scopes]
+scopes = "write_validations,read_products,read_customers"
+
+[auth]
+redirect_urls = [
+  "https://app.rulegate.io/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/api/webhooks/app-uninstalled"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/api/webhooks/compliance"
+
+[pos]
+embedded = false

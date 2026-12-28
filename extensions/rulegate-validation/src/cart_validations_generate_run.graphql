@@ -1,0 +1,58 @@
+query CartValidationsGenerateRunInput {
+  cart {
+    buyerIdentity {
+      isAuthenticated
+      email
+      purchasingCompany {
+        company {
+          id
+          name
+        }
+      }
+      customer {
+        id
+        numberOfOrders
+      }
+    }
+    cost {
+      subtotalAmount {
+        amount
+        currencyCode
+      }
+    }
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          sku
+          product {
+            id
+            title
+            hasAnyTag(tags: ["hazmat", "lithium-battery", "limited-drop", "restricted", "wholesale"])
+          }
+        }
+      }
+    }
+    deliveryGroups {
+      deliveryAddress {
+        address1
+        address2
+        city
+        provinceCode
+        countryCode
+        zip
+      }
+    }
+  }
+  buyerJourney {
+    step
+  }
+  validation {
+    metafield(namespace: "$app:rulegate", key: "rules_config") {
+      value
+    }
+  }
+}

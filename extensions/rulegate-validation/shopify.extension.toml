@@ -1,0 +1,16 @@
+api_version = "2026-01"
+
+[[extensions]]
+name = "RuleGate Checkout Validation"
+handle = "rulegate-validation"
+type = "function"
+description = "Enforces PO Box, ZIP/State compliance, B2B MOQ, quantity limits, and case-pack rules natively at Shopify Checkout."
+
+  [[extensions.targeting]]
+  target = "cart.validations.generate.run"
+  input_query = "src/cart_validations_generate_run.graphql"
+  export = "run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"

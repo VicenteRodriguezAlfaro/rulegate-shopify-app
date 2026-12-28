@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: rulegate-shopify-app
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: DATABASE_URL
+        value: "file:./dev.db"
+      - key: DEMO_MODE
+        value: "true"
+      - key: SHOPIFY_API_VERSION
+        value: "2026-01"
+      - key: SHOPIFY_BILLING_TEST_MODE
+        value: "true"
+      - key: SHOPIFY_API_KEY
+        sync: false
+      - key: SHOPIFY_API_SECRET
+        sync: false
+      - key: SHOPIFY_APP_URL
+        sync: false
