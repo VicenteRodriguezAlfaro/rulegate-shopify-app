@@ -30,6 +30,17 @@ function resolveShopDomain(req: express.Request): string {
 export function createApp() {
   const app = express();
   app.use(cors());
+  app.use((req, res, next) => {
+    const shop = typeof req.query.shop === "string" ? req.query.shop : "";
+    const shopAncestor = /^[a-zA-Z0-9][a-zA-Z0-9-]*\.myshopify\.com$/.test(shop)
+      ? `https://${shop}`
+      : "https://*.myshopify.com";
+    res.setHeader(
+      "Content-Security-Policy",
+      `frame-ancestors ${shopAncestor} https://admin.shopify.com;`
+    );
+    next();
+  });
 
   // Webhooks MUST receive raw body before express.json() for HMAC verification
   app.post(

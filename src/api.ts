@@ -21,9 +21,15 @@ export interface DashboardData {
   templates: RuleTemplate[];
 }
 
+function getShopHeader(): Record<string, string> {
+  const params = new URLSearchParams(window.location.search);
+  const shop = params.get("shop");
+  return shop ? { "X-Shop-Domain": shop } : {};
+}
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
-    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+    headers: { "Content-Type": "application/json", ...getShopHeader(), ...(init?.headers ?? {}) },
     ...init,
   });
   const data = await res.json();
