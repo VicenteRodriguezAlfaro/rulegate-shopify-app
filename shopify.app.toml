@@ -4,7 +4,7 @@
 client_id = "REPLACE_WITH_SHOPIFY_PARTNER_CLIENT_ID"
 name = "RuleGate — Checkout Rules"
 handle = "rulegate-checkout-rules"
-application_url = "https://app.rulegate.io"
+application_url = "https://rulegate-shopify-app.onrender.com"
 embedded = true
 
 [build]
@@ -16,7 +16,7 @@ scopes = "write_validations,read_products,read_customers"
 
 [auth]
 redirect_urls = [
-  "https://app.rulegate.io/api/auth/callback"
+  "https://rulegate-shopify-app.onrender.com/api/auth/callback"
 ]
 
 [webhooks]
