@@ -34,7 +34,7 @@ export const PLANS: Record<PlanKey, PlanDefinition> = {
   starter: {
     key: "starter",
     name: "Starter",
-    priceUsd: 19,
+    priceUsd: 4.99,
     trialDays: 7,
     maxActiveRules: 5,
     allowCsvImport: false,
@@ -44,7 +44,7 @@ export const PLANS: Record<PlanKey, PlanDefinition> = {
   pro: {
     key: "pro",
     name: "Pro",
-    priceUsd: 49,
+    priceUsd: 11.99,
     trialDays: 7,
     maxActiveRules: -1,
     allowCsvImport: true,
@@ -54,7 +54,7 @@ export const PLANS: Record<PlanKey, PlanDefinition> = {
   plus: {
     key: "plus",
     name: "Plus & Enterprise",
-    priceUsd: 99,
+    priceUsd: 24.99,
     trialDays: 7,
     maxActiveRules: -1,
     allowCsvImport: true,

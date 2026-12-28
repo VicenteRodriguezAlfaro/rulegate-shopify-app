@@ -27,11 +27,11 @@ Stop unshippable orders and enforce compliance before payment is captured. RuleG
 4. **Built-in Checkout Simulator:** Test any cart & address against your rules before going live.
 5. **Native Shopify Functions:** Works on all Shopify plans (no Plus required), zero storefront scripts, 100% theme-safe.
 
-## Pricing Tiers (Shopify Billing API)
+## Pricing Tiers (Shopify Billing API — Priced Below Market Leaders)
 - **Free:** 1 active rule (great for testing & dev stores)
-- **Starter ($19/month, 7-day free trial):** Up to 5 active rules + 1-click templates
-- **Pro ($49/month, 7-day free trial):** Unlimited rules + CSV ZIP import + B2B MOQ & case packs
-- **Plus & Enterprise ($99/month, 7-day free trial):** Unlimited rules + priority SLA support
+- **Starter ($4.99/month, 7-day free trial):** Up to 5 active rules + 1-click templates
+- **Pro ($11.99/month, 7-day free trial):** Unlimited rules + CSV ZIP import + B2B MOQ & case packs
+- **Plus & Enterprise ($24.99/month, 7-day free trial):** Unlimited rules + priority SLA support
 
 ## Deployment Checklist (Shopify Partners)
 1. Create a free Shopify Partner account at https://partners.shopify.com
