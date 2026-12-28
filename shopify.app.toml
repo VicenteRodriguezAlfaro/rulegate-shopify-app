@@ -1,7 +1,7 @@
 # RuleGate — Shopify App Configuration
 # Replace client_id and application_url after running `shopify app config link`
 
-client_id = "REPLACE_WITH_SHOPIFY_PARTNER_CLIENT_ID"
+client_id = "e27ec37e169e81896b73664c5f549f63"
 name = "RuleGate — Checkout Rules"
 handle = "rulegate-checkout-rules"
 application_url = "https://rulegate-shopify-app.onrender.com"
